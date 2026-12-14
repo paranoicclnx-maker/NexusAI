@@ -18,18 +18,18 @@ static void nexus_execute_command(int command, void *context)
             break;
         case START_AI:
             if (nexus_check_ai() == AI_SUCCESS) {
-                printf("Ollama is installed!\\n");
+                printf("Ollama is installed!\n");
             } else {
-                printf("Ollama is not installed!\\n");
+                printf("Ollama is not installed!\n");
             }
             break;
         case SHUTDOWN:
             nexus_shutdown();
-            printf("Exiting Nexus AI...\\n");
+            printf("Exiting Nexus AI...\n");
             *running = 0;
             break;
         default:
-            printf("Unknown command ID: %d\\n", command);
+            printf("Unknown command ID: %d\n", command);
             break;
     }
 }
@@ -41,13 +41,13 @@ void nexus_menu(void)
     while (running == 1) {
         char command[50];
 
-        printf("========================\\n");
-        printf("        NEXUS AI        \\n");
-        printf("========================\\n\\n");
-        printf(" System information (/system)\\n");
-        printf(" Start AI (/start)\\n");
-        printf(" Voice control (/voice)\\n");
-        printf(" Shutdown || Exit (/exit)\\n");
+        printf("========================\n");
+        printf("        NEXUS AI        \n");
+        printf("========================\n\n");
+        printf(" System information (/system)\n");
+        printf(" Start AI (/start)\n");
+        printf(" Voice control (/voice)\n");
+        printf(" Shutdown || Exit (/exit)\n");
         printf("Select command: ");
 
         if (fgets(command, sizeof(command), stdin) == NULL) {
@@ -64,7 +64,7 @@ void nexus_menu(void)
             continue;
         }
 
-        command[strcspn(command, "\\n")] = '\\0';
+        command[strcspn(command, "\n")] = '\0';
 
         if (strcmp(command, "/system") == 0) {
             nexus_execute_command(SYSTEM_INFO, &running);
@@ -75,7 +75,7 @@ void nexus_menu(void)
         } else if (strcmp(command, "/exit") == 0) {
             nexus_execute_command(SHUTDOWN, &running);
         } else {
-            printf("Unknown command\\n");
+            printf("Unknown command\n");
         }
     }
 }
