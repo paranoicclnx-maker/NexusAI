@@ -51,6 +51,7 @@ int nexus_voice_run(NexusVoiceCommandHandler handler, void *context)
         }
         if (command > 0 && handler != NULL) {
             handler(command, context);
+            if (command == SHUTDOWN) break;
         } else if (strstr(line, "\"command\":\"UNKNOWN\"") != NULL) {
             printf("NEXUS Voice: unknown command. Add its phrase to voice\\commands.db.\n");
         } else if (strstr(line, "\"event\":\"error\"") != NULL) {
